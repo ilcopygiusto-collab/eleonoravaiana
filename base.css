@@ -68,8 +68,8 @@ button {
 }
 
 .brand-badge {
-  width: 32px;
-  height: 32px;
+  width: 52px;
+  height: 26px;
   flex-shrink: 0;
   display: block;
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);

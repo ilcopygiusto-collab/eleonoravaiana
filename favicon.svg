@@ -1,5 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="16" fill="#474329"/>
-  <text x="14" y="42" font-family="Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="-1.5" fill="#F0E5DB">EV</text>
-  <circle cx="51" cy="40" r="4.5" fill="#FC75B4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 68" width="140" height="68">
+  <defs>
+    <clipPath id="leftLens">
+      <circle cx="38" cy="34" r="22"/>
+    </clipPath>
+    <clipPath id="rightLens">
+      <circle cx="102" cy="34" r="22"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="29" width="14" height="10" rx="5" fill="#474329"/>
+  <rect x="124" y="29" width="14" height="10" rx="5" fill="#474329"/>
+  <path d="M 59 36 Q 70 21 81 36" fill="none" stroke="#474329" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="38" cy="34" r="22" fill="#FC75B4"/>
+  <g clip-path="url(#leftLens)">
+    <rect x="30" y="23" width="32" height="7" fill="#F0E5DB"/>
+    <rect x="30" y="38" width="32" height="7" fill="#F0E5DB"/>
+  </g>
+  <circle cx="38" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/>
+  <circle cx="102" cy="34" r="22" fill="#FC75B4"/>
+  <g clip-path="url(#rightLens)">
+    <path d="M 85 11 L 102 48 L 119 11" fill="none" stroke="#F0E5DB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="102" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/>
 </svg>
