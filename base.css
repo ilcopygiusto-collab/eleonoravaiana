@@ -62,8 +62,21 @@ button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-mark:hover .brand-badge {
+  transform: rotate(-4deg) scale(1.04);
 }
 
 .brand-name {
