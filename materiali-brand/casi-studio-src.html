@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Casi Studio e Risultati · Eleonora Vaiana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F0E5DB;
+      color: #474329;
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 14mm 15mm 12mm;
+      background: #F0E5DB;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .page-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(71, 67, 41, 0.22);
+      padding-bottom: 9px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FC75B4;
+      color: #474329;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      border: 1.5px solid #474329;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 2px 0 6px;
+    }
+    h2 {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    h3 {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin: 0 0 4px;
+    }
+    p { margin: 0 0 7px; }
+    .lead {
+      font-size: 13px;
+      max-width: 74ch;
+      margin-bottom: 0;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: #474329;
+      color: #F0E5DB;
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .stat-box.is-pink {
+      background: #FC75B4;
+      color: #474329;
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: #FC75B4;
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+    .stat-box.is-pink .stat-num {
+      color: #474329;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .card {
+      border: 1.5px solid rgba(71, 67, 41, 0.24);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.36);
+    }
+    .card.is-dark {
+      background: #474329;
+      color: #F0E5DB;
+      border-color: #474329;
+    }
+    .card.is-dark h2,
+    .card.is-dark h3 {
+      color: #FC75B4;
+    }
+    .card.is-pink {
+      background: #FC75B4;
+      color: #474329;
+      border-color: #474329;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #474329;
+      background: rgba(252, 117, 180, 0.38);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .card.is-dark .tag {
+      background: rgba(240, 229, 219, 0.14);
+      color: #F0E5DB;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(71, 67, 41, 0.18);
+    }
+    th {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 700;
+      background: rgba(71, 67, 41, 0.08);
+    }
+    .delta {
+      font-weight: 700;
+      color: #474329;
+      background: rgba(252, 117, 180, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin-top: 6px;
+      font-size: 11.8px;
+      line-height: 1.42;
+    }
+    .sectors-grid p {
+      margin: 0;
+    }
+    .footer-note {
+      padding-top: 8px;
+      border-top: 1px solid rgba(71, 67, 41, 0.2);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .cta-box {
+      background: #474329;
+      color: #F0E5DB;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .cta-box h2 { color: #F0E5DB; margin-bottom: 4px; }
+    .cta-box p { margin: 0; font-size: 12px; opacity: 0.92; }
+    .cta-btn {
+      display: inline-block;
+      background: #FC75B4;
+      color: #474329;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGINA 1 -->
+  <section class="page">
+    <div class="page-body">
+      <div class="top-bar">
+        <span class="brand"><svg viewBox="0 0 140 68" width="44" height="22" style="display:block;flex-shrink:0"><defs><clipPath id="pL"><circle cx="38" cy="34" r="22"/></clipPath><clipPath id="pR"><circle cx="102" cy="34" r="22"/></clipPath></defs><rect x="2" y="29" width="14" height="10" rx="5" fill="#474329"/><rect x="124" y="29" width="14" height="10" rx="5" fill="#474329"/><path d="M 59 36 Q 70 21 81 36" fill="none" stroke="#474329" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pL)"><rect x="30" y="23" width="32" height="7" fill="#F0E5DB"/><rect x="30" y="38" width="32" height="7" fill="#F0E5DB"/></g><circle cx="38" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/><circle cx="102" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pR)"><path d="M 85 11 L 102 48 L 119 11" fill="none" stroke="#F0E5DB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="102" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/></svg>Eleonora Vaiana</span>
+        <span class="pill">Copywriter a risposta diretta · Casi Studio</span>
+      </div>
+
+      <div>
+        <h1>Numeri reali dai funnel e progetti costruiti su misura</h1>
+        <p class="lead">Raccolta sintetica dei risultati misurabili su campagne email, automazioni e interventi tecnici (clienti anonimi per riservatezza NDA), insieme ai progetti web e AI realizzati direttamente.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">10+ anni</div>
+          <div class="stat-lbl">Copywriting a risposta diretta</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">158</div>
+          <div class="stat-lbl">Aziende seguite in settori diversi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1.524.849</div>
+          <div class="stat-lbl">Parole consegnate online</div>
+        </div>
+        <div class="stat-box is-pink">
+          <div class="stat-num">1.614</div>
+          <div class="stat-lbl">Ordini EN-IT completati su Fiverr</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Caso Studio 01 · E-commerce Collezionismo (NDA)</span>
+        <h2>Da invii saltuari a €146.760 di fatturato email in cinque mesi (+288%)</h2>
+        <p>Confronto diretto tra il primo semestre 2025 (30 campagne) e il primo semestre 2026 (100 campagne, periodo 1 gennaio – 1 giugno) sullo stesso database:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Metrica</th>
+              <th>H1 2025 (30 campagne)</th>
+              <th>H1 2026 (100 campagne)</th>
+              <th>Variazione</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fatturato attribuito alle email</strong></td>
+              <td>€ 37.791,00</td>
+              <td><strong>€ 146.760,75</strong></td>
+              <td><span class="delta">+288%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ordini generati</strong></td>
+              <td>454</td>
+              <td><strong>1.600</strong></td>
+              <td><span class="delta">+252%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Carrello medio (AOV)</strong></td>
+              <td>€ 83,24</td>
+              <td><strong>€ 91,73</strong></td>
+              <td><span class="delta">+10%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Volume email inviate</strong></td>
+              <td>386.586</td>
+              <td><strong>2.092.264</strong></td>
+              <td><span class="delta">+441%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Tasso di disiscrizione medio</strong></td>
+              <td>0,59%</td>
+              <td><strong>0,19%</strong></td>
+              <td><span class="delta">-67% (migliorato)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Cosa ha fatto la differenza</h3>
+        <p>• <strong>Oggetti conversazionali al posto dei titoli vetrina:</strong> le email scritte come messaggi personali hanno superato il 30–35% di apertura, mantenendo le disiscrizioni allo 0,19% nonostante il quadruplicarsi degli invii.<br>
+        • <strong>Segmentazione per editore e finestre di cassa:</strong> una singola campagna promo mirata (-20% su un singolo editore) ha generato <strong>€10.209,89</strong> e <strong>55 ordini</strong> in un solo invio; lunedì e martedì hanno concentrato oltre <strong>€59.000</strong> (~40% del fatturato del semestre).</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Piattaforme email &amp; Gestione operativa</span>
+        <h3>Strumenti usati ogni giorno</h3>
+        <p style="margin-bottom: 0;">Lavoro operativamente su <strong>Brevo</strong> e <strong>MailerLite</strong> (specializzata), <strong>ActiveCampaign</strong> (formazione con Riccardo Gandini), <strong>MailUp</strong>, <strong>MailChimp</strong> e <strong>Cooperto</strong>: campagne lancio, nurturing su liste ampie, sequenze di benvenuto, carrello abbandonato, segmenti attivi/inattivi/dormienti, clienti VIP, test A/B sugli oggetti, Pixel tracking aggiornato e report semestrali comparativi.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Eleonora Vaiana · P.IVA 02432330500</span>
+      <span>Pagina 1 / 3 · https://eleonoravaiana.it</span>
+    </div>
+  </section>
+
+  <!-- PAGINA 2 -->
+  <section class="page">
+    <div class="page-body">
+      <div class="top-bar">
+        <span class="brand"><svg viewBox="0 0 140 68" width="44" height="22" style="display:block;flex-shrink:0"><defs><clipPath id="pL"><circle cx="38" cy="34" r="22"/></clipPath><clipPath id="pR"><circle cx="102" cy="34" r="22"/></clipPath></defs><rect x="2" y="29" width="14" height="10" rx="5" fill="#474329"/><rect x="124" y="29" width="14" height="10" rx="5" fill="#474329"/><path d="M 59 36 Q 70 21 81 36" fill="none" stroke="#474329" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pL)"><rect x="30" y="23" width="32" height="7" fill="#F0E5DB"/><rect x="30" y="38" width="32" height="7" fill="#F0E5DB"/></g><circle cx="38" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/><circle cx="102" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pR)"><path d="M 85 11 L 102 48 L 119 11" fill="none" stroke="#F0E5DB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="102" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/></svg>Eleonora Vaiana</span>
+        <span class="pill">Conversione, Tecnica &amp; Settori</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">Caso Studio 02 · E-commerce Casa ed Eco (NDA)</span>
+        <h2>+905% di conversioni a parità di offerta cambiando solo la finestra d'invio</h2>
+        <p>Analisi su 60 giorni incrociando i dati reali di vendita (Shopify e Analytics) rispetto al solo traffico generato da aperture e clic:</p>
+
+        <div class="two-col" style="margin: 8px 0;">
+          <div class="card" style="background: #F0E5DB; padding: 11px 13px;">
+            <h3>Invio del mattino (ore 07:30)</h3>
+            <p style="font-size: 19px; font-weight: 800; font-family: 'Plus Jakarta Sans', Arial, sans-serif; margin: 3px 0;">1,9% conversione</p>
+            <p style="margin-bottom: 0;">Alto volume di clic di curiosità, ma chi legge al risveglio non ha il contesto adatto per completare l'acquisto.</p>
+          </div>
+          <div class="card is-pink" style="padding: 11px 13px;">
+            <h3>Invio pausa pranzo (ore 12:00)</h3>
+            <p style="font-size: 19px; font-weight: 800; font-family: 'Plus Jakarta Sans', Arial, sans-serif; margin: 3px 0;">19,1% conversione (+905%)</p>
+            <p style="margin-bottom: 0;">A parità esatta di offerta e testo, alle 12:00 la predisposizione all'acquisto è matura e i carrelli si chiudono.</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom: 0;">• <strong>Picco settimanale ("Power Day" del lunedì):</strong> registrato un record di <strong>€ 6.680</strong> di fatturato in un singolo giorno.<br>
+        • <strong>Azione operativa:</strong> spostamento di tutti i lanci principali alle <strong>12:30</strong> e chiusura promozionale a triplo invio nell'ultimo giorno (08:30, 12:30 e finestra serale 20:00–21:00).</p>
+      </div>
+
+      <div class="card is-dark">
+        <span class="tag">Caso Studio 03 · Interventi tecnici d'emergenza</span>
+        <h2>Due blocchi critici risolti prima che fermassero le vendite</h2>
+        <div class="two-col" style="margin-top: 8px;">
+          <div>
+            <h3>A. Script contro il blocco spam da indirizzi relay Apple</h3>
+            <p>Un e-commerce rischiava il blocco completo degli invii per colpa di un tasso di spam elevatissimo generato da utenti che acquistavano usando gli indirizzi relay di Apple al posto della propria email reale.</p>
+            <p style="margin-bottom: 0;"><strong>Intervento:</strong> ho progettato e attivato in autonomia uno script con automazione dedicata per isolare questi contatti, ripulire il database e mandarli in blacklist in automatico, proteggendo il dominio.</p>
+          </div>
+          <div>
+            <h3>B. Bug tra disiscrizioni ed email transazionali</h3>
+            <p>Su un account aziendale, chi si disiscriveva dalla newsletter commerciale smetteva di ricevere anche le email transazionali legate agli ordini e alle spedizioni.</p>
+            <p style="margin-bottom: 0;"><strong>Intervento:</strong> usando l'AI sul lato tecnico per diagnosticare il comportamento tra elenchi e regole della piattaforma, ho individuato e risolto il problema in <strong>30 minuti</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Archivio · 158 aziende in settori diversi</span>
+        <h2>Settori seguiti in 10+ anni di copywriting</h2>
+        <p style="margin-bottom: 4px;">Prima di scrivere una riga studio prodotto, margini e obiezioni reali del pubblico. Ecco i principali ambiti in cui ho lavorato:</p>
+        <div class="sectors-grid">
+          <p><strong>Food, Wine &amp; Ho.Re.Ca.:</strong> macellerie e carni online, ristoranti, locali, birrifici, catering e prodotti tipici.</p>
+          <p><strong>Casa, Arredamento &amp; Piscine:</strong> mobili e camerette, arredamento d'interni, immobiliare, biopiscine, pulizia casa eco e attrezzature inox.</p>
+          <p><strong>Salute, Medicina &amp; Terzo Settore:</strong> farmacie, studi medici, Pubblica Assistenza e ONLUS.</p>
+          <p><strong>Fitness, Sport &amp; Tempo Libero:</strong> palestre, arti marziali, realtà virtuale, matrimoni ed eventi, fuochi d'artificio.</p>
+          <p><strong>Collezionismo, Cultura &amp; Pets:</strong> fumetti e collezionismo, strumenti musicali, moda e accessori, prodotti per animali.</p>
+          <p><strong>B2B, Finanza, Energia &amp; Formazione:</strong> finanziamenti, energia e gas, consulenza per studenti all'estero (Romania e Spagna), studi tecnici, settore funebre, app e SaaS.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Eleonora Vaiana · P.IVA 02432330500</span>
+      <span>Pagina 2 / 3 · https://eleonoravaiana.it</span>
+    </div>
+  </section>
+
+  <!-- PAGINA 3 -->
+  <section class="page">
+    <div class="page-body">
+      <div class="top-bar">
+        <span class="brand"><svg viewBox="0 0 140 68" width="44" height="22" style="display:block;flex-shrink:0"><defs><clipPath id="pL"><circle cx="38" cy="34" r="22"/></clipPath><clipPath id="pR"><circle cx="102" cy="34" r="22"/></clipPath></defs><rect x="2" y="29" width="14" height="10" rx="5" fill="#474329"/><rect x="124" y="29" width="14" height="10" rx="5" fill="#474329"/><path d="M 59 36 Q 70 21 81 36" fill="none" stroke="#474329" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pL)"><rect x="30" y="23" width="32" height="7" fill="#F0E5DB"/><rect x="30" y="38" width="32" height="7" fill="#F0E5DB"/></g><circle cx="38" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/><circle cx="102" cy="34" r="22" fill="#FC75B4"/><g clip-path="url(#pR)"><path d="M 85 11 L 102 48 L 119 11" fill="none" stroke="#F0E5DB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="102" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/></svg>Eleonora Vaiana</span>
+        <span class="pill">Progetti AI &amp; Web su misura</span>
+      </div>
+
+      <div>
+        <h2>Progetti web e strumenti AI realizzati da zero</h2>
+        <p class="lead">Oltre alla scrittura dei testi, progetto e costruisco flussi, interfacce e micro-strumenti digitali partendo da problemi operativi reali.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Progetto 01 · Ristorazione &amp; AI</span>
+        <h3>RistoBot · Rispondere alle recensioni del ristorante in 5 secondi</h3>
+        <p>Strumento AI verticale progettato intorno al lavoro quotidiano di chi gestisce un ristorante, per trasformare la gestione delle recensioni in un passaggio rapido senza risposte fredde o ripetitive.</p>
+        <p style="margin-bottom: 0;"><strong>Link live:</strong> <a href="https://ristobot-ai.it/">https://ristobot-ai.it/</a></p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Progetto 02 · Sito, Catalogo &amp; Doppia Landing</span>
+        <h3>Crazy Cars · Collezione Vetrano</h3>
+        <p>Progetto completo ideato, scritto e messo online da zero per un parco mezzi storici (carro funebre, ambulanza e scuolabus d'epoca): sito vetrina, catalogo mezzi, brochure e due landing page separate per target diversi (Sposi B2C via QR code in fiera e Wedding Planner B2B).</p>
+        <p style="margin-bottom: 0;"><strong>Link live:</strong> <a href="https://crazycars-collezionevetrano.netlify.app/">https://crazycars-collezionevetrano.netlify.app/</a></p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Progetto 03 · Portfolio &amp; Architettura CRO</span>
+        <h3>eleonoravaiana.it · Strategia, copy e codice</h3>
+        <p>Sito personale costruito senza template rigidi, centrato su prove verificabili, slider interattivo Prima/Dopo per mostrare subito la differenza tra un testo standard e una riscrittura a risposta diretta, conformità GDPR (Iubenda) e nota di trasparenza AI Act.</p>
+        <p style="margin-bottom: 0;"><strong>Link live:</strong> <a href="https://eleonoravaiana.it/">https://eleonoravaiana.it/</a></p>
+      </div>
+
+      <div class="card" style="background: rgba(252, 117, 180, 0.16); border-color: #474329;">
+        <span class="tag">Metodo · Filosofia, Direct Response e AI</span>
+        <h3>Come lavoro sul progetto</h3>
+        <p style="margin-bottom: 0;">Laureata in Filosofia con tesi in Etica della Comunicazione ("Lo stravolgimento della verità"), unisco la logica nell'analisi delle obiezioni reali alle regole dei maestri del direct response, usando l'AI come strumento operativo su dati, script e sviluppo mentre ogni parola rivolta a chi compra resta scritta da me.</p>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h2>Hai un testo da rifare o una squadra da completare?</h2>
+          <p>Scrivimi due righe sul progetto o sulla posizione aperta, oppure blocca 15 minuti in agenda: ti dico subito se è nelle mie corde e come possiamo lavorarci.</p>
+          <p style="margin-top: 6px; font-size: 12px;"><strong>Email:</strong> ilcopygiusto@gmail.com · <strong>Tel / WhatsApp:</strong> +39 392 659 1570 · <strong>P.IVA:</strong> 02432330500</p>
+        </div>
+        <a class="cta-btn" href="https://calendar.app.google/8guCCk56vE1LCgna9">Fissa una call (15 min)</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Eleonora Vaiana · P.IVA 02432330500</span>
+      <span>Pagina 3 / 3 · https://eleonoravaiana.it</span>
+    </div>
+  </section>
+
+</body>
+</html>

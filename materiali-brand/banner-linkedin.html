@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @font-face {
+      font-family: 'DM Sans';
+      font-style: normal;
+      font-weight: 400 700;
+      src: url('file:///Users/steva/.gemini/antigravity/scratch/portfolio-eleonora/fonts/font-1.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 600 800;
+      src: url('file:///Users/steva/.gemini/antigravity/scratch/portfolio-eleonora/fonts/font-6.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background-color: #474329;
+      color: #F0E5DB;
+      font-family: 'DM Sans', Arial, sans-serif;
+    }
+    .canvas {
+      position: relative;
+      width: 1584px;
+      height: 396px;
+      background: #474329;
+      display: flex;
+      align-items: center;
+      padding: 44px 80px 44px 400px;
+    }
+    /* Fascia decorativa a sinistra (zona foto profilo in basso a sinistra libera) */
+    .left-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 310px;
+      background: #F0E5DB;
+      border-right: 6px solid #FC75B4;
+      display: flex;
+      align-items: flex-start;
+      padding: 36px 40px;
+    }
+    .brand-mark-svg {
+      width: 84px;
+      height: 42px;
+      display: block;
+    }
+    .main-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 980px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #F0E5DB;
+    }
+    .hl {
+      background: #FC75B4;
+      color: #474329;
+      padding: 0 12px 4px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .site-url {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #FC75B4;
+      letter-spacing: -0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="left-accent">
+      <svg class="brand-mark-svg" viewBox="0 0 140 68" width="84" height="42">
+        <defs>
+          <clipPath id="bLeftLens"><circle cx="38" cy="34" r="22"/></clipPath>
+          <clipPath id="bRightLens"><circle cx="102" cy="34" r="22"/></clipPath>
+        </defs>
+        <rect x="2" y="29" width="14" height="10" rx="5" fill="#474329"/>
+        <rect x="124" y="29" width="14" height="10" rx="5" fill="#474329"/>
+        <path d="M 59 36 Q 70 21 81 36" fill="none" stroke="#474329" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="38" cy="34" r="22" fill="#FC75B4"/>
+        <g clip-path="url(#bLeftLens)">
+          <rect x="30" y="23" width="32" height="7" fill="#F0E5DB"/>
+          <rect x="30" y="38" width="32" height="7" fill="#F0E5DB"/>
+        </g>
+        <circle cx="38" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/>
+        <circle cx="102" cy="34" r="22" fill="#FC75B4"/>
+        <g clip-path="url(#bRightLens)">
+          <path d="M 85 11 L 102 48 L 119 11" fill="none" stroke="#F0E5DB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <circle cx="102" cy="34" r="23.5" fill="none" stroke="#474329" stroke-width="7.5"/>
+      </svg>
+    </div>
+
+    <div class="main-copy">
+      <h1>Scrivere lo fa anche una macchina, pensare a chi hai davanti e farlo fidare di te lo fa <span class="hl">una copywriter</span></h1>
+      <span class="site-url">eleonoravaiana.it</span>
+    </div>
+  </div>
+</body>
+</html>
