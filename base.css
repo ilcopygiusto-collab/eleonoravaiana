@@ -1258,28 +1258,49 @@ h2 {
 
 /* Lead magnet form (MailerLite) */
 .lead-form-card {
-  max-width: 680px;
-  margin: 28px auto 0;
-  background: rgba(240, 229, 219, 0.06);
-  border: 1px solid rgba(240, 229, 219, 0.24);
-  color: var(--bg);
-  border-radius: 22px;
-  padding: 24px 28px;
+  max-width: 720px;
+  margin: 30px auto 0;
+  background-color: var(--bg);
+  border: 2px solid var(--pink);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+}
+
+.lead-form-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(252, 117, 180, 0.2);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .lead-form-card h4 {
-  margin: 0 0 6px;
+  margin: 0 0 10px;
   font-family: 'Plus Jakarta Sans', 'DM Sans', Arial, sans-serif;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--pink);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 .lead-form-card p {
-  margin: 0 0 16px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--bg);
+  margin: 0 0 12px;
+  font-size: 0.9625rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.lead-form-trust {
+  margin-bottom: 18px !important;
+  font-size: 0.875rem !important;
+  opacity: 0.88;
 }
 
 .lead-form-row {
@@ -1294,11 +1315,11 @@ h2 {
 
 .lead-form-field input[type="email"] {
   width: 100%;
-  height: 48px;
+  height: 50px;
   padding: 12px 18px;
-  border: 1.5px solid rgba(240, 229, 219, 0.35);
+  border: 1.5px solid rgba(71, 67, 41, 0.28);
   border-radius: 999px;
-  background-color: var(--bg);
+  background-color: #ffffff;
   color: var(--ink);
   font-family: inherit;
   font-size: 0.95rem;
@@ -1307,7 +1328,7 @@ h2 {
 }
 
 .lead-form-field input[type="email"]::placeholder {
-  color: rgba(71, 67, 41, 0.65);
+  color: rgba(71, 67, 41, 0.58);
 }
 
 .lead-form-field input[type="email"]:focus {
@@ -1316,11 +1337,11 @@ h2 {
 }
 
 .lead-form-field.ml-error input[type="email"] {
-  border-color: #ff6b6b;
+  border-color: #c92a2a;
 }
 
 .lead-form-submit .btn-pink {
-  height: 48px;
+  height: 50px;
   cursor: pointer;
 }
 
@@ -1335,12 +1356,12 @@ h2 {
 .lead-form-privacy {
   margin: 12px 0 0 !important;
   font-size: 0.8125rem !important;
-  color: rgba(240, 229, 219, 0.78) !important;
+  color: rgba(71, 67, 41, 0.82) !important;
 }
 
 .lead-form-privacy a {
-  color: var(--bg);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--pink);
 }
@@ -1351,11 +1372,12 @@ h2 {
 
 @media (max-width: 640px) {
   .lead-form-card {
-    padding: 20px 18px;
+    padding: 24px 18px;
   }
 
   .lead-form-row {
     flex-direction: column;
+    gap: 10px;
   }
 
   .lead-form-submit .btn-pink {
