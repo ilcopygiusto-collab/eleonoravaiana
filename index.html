@@ -586,5 +586,18 @@
     fetch("https://assets.mailerlite.com/jsonp/2862315/forms/206557139028674158/takel");
   </script>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      if (params.get('notrack') === '1') localStorage.setItem('ev_no_track', '1');
+      if (params.get('track') === '1') localStorage.removeItem('ev_no_track');
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || localStorage.getItem('ev_no_track') === '1') return;
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', '{"token": "3cb1a3fcf35541d29856f0c5a6febc04"}');
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

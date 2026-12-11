@@ -66,5 +66,18 @@
       <p>Eleonora Vaiana · P.IVA 02432330500 · Email: <a href="mailto:copy@eleonoravaiana.it">copy@eleonoravaiana.it</a> · Tel: <a href="tel:+393926591570">+39 392 659 1570</a></p>
     </div>
   </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      if (params.get('notrack') === '1') localStorage.setItem('ev_no_track', '1');
+      if (params.get('track') === '1') localStorage.removeItem('ev_no_track');
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || localStorage.getItem('ev_no_track') === '1') return;
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', '{"token": "3cb1a3fcf35541d29856f0c5a6febc04"}');
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
