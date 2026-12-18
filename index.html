@@ -18,6 +18,7 @@
     }
   </style>
   <link rel="stylesheet" href="base.css?v=ristoratori1">
+  <link rel="stylesheet" href="home-motion.css?v=1">
   <script type="text/javascript" src="https://embeds.iubenda.com/widgets/37ecc99f-25f6-4727-a970-08468f00e503.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
   </svg>
 
   <header class="site-header">
+    <div class="ev-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#top" class="brand-mark">
         <svg class="brand-badge" viewBox="0 0 140 68" width="52" height="26" aria-hidden="true">
@@ -321,6 +323,7 @@
       <div class="container">
         <div>
           <strong>Hai un ristorante?</strong>
+          <span class="ev-table" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <h2 id="titolo-ristoratori">Il sabato hai la fila e il martedì i tavoli vuoti?</h2>
           <p>Ti mostro come invitare chi ha già mangiato da te a tornare in settimana.</p>
         </div>
@@ -596,7 +599,7 @@
   <script>
     fetch("https://assets.mailerlite.com/jsonp/2862315/forms/206557139028674158/takel");
   </script>
-  <script src="app.js"></script>
+  <script src="app.js?v=evmotion1"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
