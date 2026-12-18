@@ -68,3 +68,21 @@
   .hero-title .pink-word{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 }
 @media (max-width:365px){.hero-actions{gap:14px}.hero-actions a{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Collegamenti per settore */
+.sector-links{display:flex;align-items:center;gap:12px}
+.sector-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border:2px solid var(--pink);border-radius:999px;background:#fc75b420;font-size:15px;font-weight:700;white-space:nowrap;transition:background .2s}
+.sector-links a:hover,.sector-links a:focus-visible{background:var(--pink)}
+.sector-links span{font-size:18px;line-height:1}
+@media(min-width:821px) and (max-width:1060px){
+  .header-inner{flex-wrap:wrap;gap:4px 16px;padding-block:10px 6px}
+  .nav-links{order:4;flex-basis:100%;justify-content:center}
+  .sector-links{margin-left:auto}
+  main section,.acc-panel,#ristoratori{scroll-margin-top:118px}
+}
+@media(max-width:680px){
+  .header-inner{flex-wrap:wrap;gap:4px 6px;padding-block:8px 0}
+  .sector-links{order:4;flex:0 0 100%;justify-content:center;border-top:1px solid var(--border)}
+  .sector-links a{width:100%;padding:0;border:0;border-radius:0;background:linear-gradient(var(--pink),var(--pink)) center calc(50% + 9px)/154px 4px no-repeat;font-size:14px}
+  main section,.acc-panel,#ristoratori{scroll-margin-top:112px}
+}
