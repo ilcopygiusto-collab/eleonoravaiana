@@ -35,16 +35,18 @@ let timers=[]
 function play(){
  timers.forEach(clearTimeout);timers=[]
  const screen=$('#screen')
- screen.innerHTML='<div class="mail"><b>✉　Trattoria da Te</b><p>Giovedì si torna a Roma. A tavola, s’intende.</p>Carbonara, carciofi alla giudia e saltimbocca. Ti aspettiamo a cena?</div>'
+ $('.who b').textContent='Trattoria da Te'
+ $('.typing').textContent='Messaggio　　 ＋'
+ screen.innerHTML='<div class="mail"><b>WhatsApp · Trattoria da Te</b><p>Giovedì si torna a Roma. A tavola, s’intende.</p>Carbonara, carciofi alla giudia e saltimbocca. Alle 20.30, 35 € a testa. Ti tengo un tavolo?</div>'
  const add=(fn,t)=>motion?timers.push(setTimeout(fn,t)):fn()
  texts.forEach(([name,msg],i)=>add(()=>{
- if(!i)screen.replaceChildren()
+ if(!i){screen.replaceChildren();$('.who b').textContent='Quelli della cena'}
  const el=document.createElement('div')
  el.className='bubble'+(name==='Tu'?' me':'')
  el.innerHTML='<b>'+name+'</b>'+msg+'<small>19:4'+(2+Math.floor(i/3))+(name==='Tu'?' ✓✓':'')+'</small>'
  screen.append(el);animate(el,[{opacity:0,transform:'translateY(15px) scale(.8)'},{opacity:1,transform:'none'}],340)
- },3600+i*1800))
- add(()=>{animate($('#book'),[{transform:'scale(.85)'},{transform:'scale(1.07)'},{transform:'none'}]);$('.typing').textContent='✓ Tavolo confermato per 6'},16200)
+ },5400+i*1800))
+ add(()=>{animate($('#book'),[{transform:'scale(.85)'},{transform:'scale(1.07)'},{transform:'none'}]);$('.typing').textContent='✓ Tavolo confermato per 6'},18000)
 }
 $('#play').onclick=()=>{$('.typing').textContent='Messaggio　　 ＋';play()}
 watch('#screen',play)
@@ -83,4 +85,5 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
 }))
 document.querySelectorAll('section:not(.hero) h2, #prova li').forEach(el=>reveal.observe(el))
 
-if(location.protocol==='file:')document.querySelector('track').src=URL.createObjectURL(new Blob(["WEBVTT\n\n00:00:00.000 --> 00:00:02.856\nDue tavoli da quattro, il marted\u00ec e il mercoled\u00ec.\n\n00:00:02.856 --> 00:00:05.650\nA 35 euro a testa, sai quanto fanno?\n\n00:00:05.650 --> 00:00:09.086\n2.240 euro in pi\u00f9, in quattro settimane!\n\n00:00:09.086 --> 00:00:11.007\nE i clienti, dove li trovi?\n\n00:00:11.007 --> 00:00:13.628\nPerch\u00e9 non cominci da chi ha gi\u00e0 mangiato da te?\n\n00:00:13.628 --> 00:00:16.040\nInsieme scegliamo le serate da riempire.\n\n00:00:16.040 --> 00:00:19.348\nIo preparo e invio fino a quattro campagne email in un mese.\n\n00:00:19.348 --> 00:00:21.909\nMi dici come si chiama il tuo ristorante?\n\n00:00:21.909 --> 00:00:25.100\nLa prima idea te la regalo io!\n\n"],{type:'text/vtt'}))
+
+if(location.protocol==='file:')document.querySelector('track').src=URL.createObjectURL(new Blob(["WEBVTT\n\n00:00:00.000 --> 00:00:02.856\nDue tavoli da quattro, il marted\u00ec e il mercoled\u00ec.\n\n00:00:02.856 --> 00:00:05.650\nA 35 euro a testa, sai quanto fanno?\n\n00:00:05.650 --> 00:00:09.086\n2.240 euro in pi\u00f9, in quattro settimane!\n\n00:00:09.086 --> 00:00:11.007\nE i clienti, dove li trovi?\n\n00:00:11.007 --> 00:00:13.628\nPerch\u00e9 non cominci da chi ha gi\u00e0 mangiato da te?\n\n00:00:13.628 --> 00:00:16.040\nInsieme scegliamo le serate da riempire.\n\n00:00:16.040 --> 00:00:20.350\nInvito i tuoi clienti via email o su WhatsApp.\nFino a quattro campagne al mese.\n\n00:00:20.350 --> 00:00:22.580\nMi dici come si chiama il tuo ristorante?\n\n00:00:22.580 --> 00:00:25.150\nLa prima idea te la regalo io!\n\n"],{type:'text/vtt'}))
