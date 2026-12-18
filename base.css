@@ -1384,3 +1384,11 @@ h2 {
     width: 100%;
   }
 }
+
+#ristoratori{background:var(--ink);color:var(--bg);scroll-margin-top:100px}
+#ristoratori .container{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:32px}
+#ristoratori strong{display:block;color:var(--pink);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#ristoratori h2{color:inherit;font-size:clamp(23px,2.25vw,32px);line-height:1.18;margin:5px 0 8px;text-wrap:balance}
+#ristoratori p{margin:0;font-size:16px;line-height:1.45;color:inherit}
+#ristoratori a:hover,#ristoratori a:focus-visible{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+@media(max-width:850px){#ristoratori .container{flex-direction:column;align-items:start;gap:18px;padding-block:26px}}
