@@ -116,3 +116,7 @@ section.hero.row{display:block;min-height:0;text-align:center;padding:clamp(28px
   color: var(--pink);
   border-bottom-color: var(--pink);
 }
+
+.contatto-ml iframe{display:block;width:100%;height:1160px;background:white;border:2px solid var(--g);border-radius:12px;box-shadow:6px 6px var(--g)}
+.contatto-ml small{display:block;margin:20px auto;text-align:center;font-size:14px}
+@media(max-width:370px){.contatto-ml iframe{height:1250px}}

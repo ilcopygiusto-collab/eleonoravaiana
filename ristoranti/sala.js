@@ -75,7 +75,6 @@ function select(i){
 ideas.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('#types').append(b)})
 select(0)
 watch('#count',el=>{if(!motion)return;const start=performance.now();function tick(t){const f=Math.min(1,Math.max(0,(t-start)/1400));el.textContent=Math.round(288*(1-(1-f)**3));if(f<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})
-$('form').onsubmit=e=>{e.preventDefault();const body=[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');location.href='mailto:copy@eleonoravaiana.it?subject=Un%27idea%20per%20il%20mio%20ristorante&body='+encodeURIComponent(body)}
 
 
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
